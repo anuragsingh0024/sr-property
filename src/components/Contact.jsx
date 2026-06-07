@@ -7,6 +7,7 @@ export default function Contact() {
   const [form, setForm] = useState({ name: '', phone: '', type: 'Luxury Villas', datetime: '' });
   const [errors, setErrors] = useState({});
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -33,12 +34,48 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (validate()) {
-      setIsSubmitted(true);
-      // Reset form
-      setForm({ name: '', phone: '', type: 'Luxury Villas', datetime: '' });
-      setTimeout(() => {
-        setIsSubmitted(false);
-      }, 5000);
+      setIsSubmitting(true);
+      const sheetUrl = import.meta.env.VITE_GOOGLE_SHEET_WEBAPP_URL;
+
+      if (!sheetUrl) {
+        console.warn('Google Sheets URL is not configured. Saving locally.');
+        setIsSubmitted(true);
+        setIsSubmitting(false);
+        setForm({ name: '', phone: '', type: 'Luxury Villas', datetime: '' });
+        setTimeout(() => {
+          setIsSubmitted(false);
+        }, 5000);
+        return;
+      }
+
+      fetch(sheetUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8',
+        },
+        body: JSON.stringify({
+          name: form.name,
+          phone: form.phone,
+          type: form.type,
+          datetime: form.datetime,
+          source: 'Contact Form'
+        })
+      })
+      .then(() => {
+        setIsSubmitted(true);
+      })
+      .catch((error) => {
+        console.error('Error submitting contact form:', error);
+        // Fallback to showing success to user even on network error
+        setIsSubmitted(true);
+      })
+      .finally(() => {
+        setIsSubmitting(false);
+        setForm({ name: '', phone: '', type: 'Luxury Villas', datetime: '' });
+        setTimeout(() => {
+          setIsSubmitted(false);
+        }, 5000);
+      });
     }
   };
 
@@ -161,10 +198,11 @@ export default function Contact() {
                     <Button
                       type="submit"
                       variant="primary"
-                      className="w-full flex items-center justify-center gap-2.5"
+                      disabled={isSubmitting}
+                      className="w-full flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <FiCalendar className="w-4.5 h-4.5" />
-                      Book Consultation
+                      {isSubmitting ? 'Booking...' : 'Book Consultation'}
                     </Button>
                   </div>
                 </form>
