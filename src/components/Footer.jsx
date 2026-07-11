@@ -161,16 +161,16 @@ export default function Footer() {
             <p className="text-[10px] text-slate-400">
               Developed by{' '}
               <a
-                href="https://digitalrootsolution.in"
+                href="https://digitalrootsolution.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-brand-red font-semibold hover:underline"
               >
-                digitalrootsolution.in
+                digitalrootsolution.com
               </a>
               {' '}| Email:{' '}
-              <a href="mailto:digitalrootsolution.in@gmail.com" className="hover:text-brand-red font-semibold">
-                digitalrootsolution.in@gmail.com
+              <a href="mailto:digitalrootsolution.com@gmail.com" className="hover:text-brand-red font-semibold">
+                digitalrootsolution.com@gmail.com
               </a>
               {' '}| Instagram:{' '}
               <a
