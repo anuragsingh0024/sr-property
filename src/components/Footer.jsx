@@ -161,25 +161,38 @@ export default function Footer() {
             <p className="text-[10px] text-slate-400">
               Developed by{' '}
               <a
-                href="https://techrootsolutions.in"
+                href="https://digitalrootsolution.in"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-brand-red font-semibold hover:underline"
               >
-                techrootsolutions.in
+                digitalrootsolution.in
               </a>
               {' '}| Email:{' '}
-              <a href="mailto:techrootsolutions.in@gmail.com" className="hover:text-brand-red font-semibold">
-                techrootsolutions.in@gmail.com
+              <a href="mailto:digitalrootsolution.in@gmail.com" className="hover:text-brand-red font-semibold">
+                digitalrootsolution.in@gmail.com
               </a>
               {' '}| Instagram:{' '}
               <a
-                href="https://instagram.com/techrootsolutions"
+                href="https://instagram.com/digitalrootsolution"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-brand-red font-semibold hover:underline"
               >
-                @techrootsolutions
+                @digitalrootsolution
+              </a>
+              {' '}| Call:{' '}
+              <a href="tel:+919511422002" className="hover:text-brand-red font-semibold">
+                9511422002
+              </a>
+              {' '}| WhatsApp:{' '}
+              <a
+                href="https://wa.me/916393429668"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-red font-semibold hover:underline"
+              >
+                6393429668
               </a>
             </p>
           </div>
